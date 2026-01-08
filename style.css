@@ -1,0 +1,147 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #E3F2FD;
+    flex-direction: column;
+}
+
+.wraper {
+    width: 100%;
+    height: 100%;
+
+    background-color: #293447;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+}
+
+.game_details {
+    color: #B8C6DC;
+    padding: 20px 27px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.play_board {
+    width: 100%;
+    height: 100%;
+    background: #1d283b;
+    display: grid;
+    grid-template: repeat(30, 1fr) / repeat(30, 1fr);
+    flex: 1;
+
+}
+
+.play_board .food {
+    background: rgb(233, 0, 0);
+}
+
+.play_board .head {
+    background: skyblue;
+}
+
+.big_food {
+    background-color: rgb(177, 0, 0);
+    animation: 0.5s blink ease infinite;
+    /* padding: 7px; */
+    border: 2px solid rgb(255, 51, 51);
+    box-shadow: 0 0 5 red;
+    /* border-radius: 50%; */
+
+}
+
+@keyframes blink {
+    0% {
+        display: block;
+    }
+
+    50% {
+        display: none;
+    }
+}
+
+.keys_for_mobile {
+    width: 100%;
+    height: 17vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1e283a;
+    transition: all 0.3s;
+
+}
+
+.keys_for_mobile svg {
+    max-height: 100%;
+    max-width: 100%;
+    color: #B8C6DC;
+    fill: #B8C6DC;
+    transition: all 0.1s;
+
+
+}
+
+.keys_for_mobile .up_down_container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+}
+
+.left_key,
+.right_key,
+.up_down_container {
+    height: 100%;
+    flex: 1;
+    border: 1px solid #B8C6DC;
+}
+
+.up_key,
+.down_key {
+    height: 50%;
+    width: 100%;
+    border: 1px solid #B8C6DC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.up_key:active svg,
+.down_key:active svg,
+.left_key:active svg,
+.right_key:active svg {
+    fill: rgb(39, 57, 92);
+    transform: scale(1.2);
+}
+
+@media (min-width: 600px) {
+    .keys_for_mobile {
+        display: none;
+    }
+    .body{
+        flex-direction: row;
+    }
+
+    .wraper {
+        width: 65vmin;
+        height: 70vmin;
+        flex: 0 1 auto !important;
+    }
+
+
+}
